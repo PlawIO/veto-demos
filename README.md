@@ -4,7 +4,8 @@ Watch an AI agent control a real browser on a Linux desktop in real-time, with e
 
 ## What you need
 
-- **Veto API key** — get one at [runveto.com](https://runveto.com)
+- **Veto API key** — get one at [veto.so](https://veto.so)
+- **Veto server URL**, such as `https://api.veto.so` for Veto Cloud
 - **Model provider token** — set `MODEL_PROVIDER_TOKEN` in `backend/.env` (or use `ANTHROPIC_API_KEY` / `VERTEX_API_KEY`)
 
 ## Quick start (Docker)
@@ -13,7 +14,7 @@ Watch an AI agent control a real browser on a Linux desktop in real-time, with e
 docker compose up --build
 ```
 
-Open [localhost:8080](http://localhost:8080), enter your Veto API key, choose Claude Sonnet 4.5 or Opus 4.5, pick a task, hit Start. You'll see a live desktop stream with the agent working and Veto intercepting every action.
+Open [localhost:8080](http://localhost:8080), enter your Veto API key and server URL, choose Claude Sonnet 4.5 or Opus 4.5, pick a task, hit Start. You'll see a live desktop stream with the agent working and Veto intercepting every action.
 
 ## Deploy to GCP
 

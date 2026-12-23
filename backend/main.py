@@ -63,12 +63,19 @@ async def start_session(req: StartSessionRequest) -> dict[str, str]:
             detail="Missing model provider token. Set MODEL_PROVIDER_TOKEN, ANTHROPIC_API_KEY, or VERTEX_API_KEY.",
         )
 
+    veto_base_url = (req.vetoBaseUrl or "").strip()
+    if not veto_base_url:
+        raise HTTPException(
+            status_code=400,
+            detail="Missing Veto server URL. Enter the server that should check the agent, such as https://api.veto.so for Veto Cloud.",
+        )
+
     session_id = str(uuid.uuid4())
     session = AgentSession(
         id=session_id,
         task=req.task,
         veto_api_key=req.vetoApiKey,
-        veto_base_url=req.vetoBaseUrl or "https://api.runveto.com",
+        veto_base_url=veto_base_url,
         model_provider_token=provider_token,
         llm_model=req.llmModel,
         use_demo_policies=req.useDemoPolicies,
