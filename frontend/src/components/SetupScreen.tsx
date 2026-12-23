@@ -43,11 +43,10 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
   const [llmModel, setLlmModel] = useState<"claude-sonnet-4.5" | "claude-opus-4.5">(
     "claude-sonnet-4.5"
   );
-  const [vetoServerUrl, setVetoServerUrl] = useState("https://api.runveto.com");
+  const [vetoServerUrl, setVetoServerUrl] = useState("");
   const [selectedTask, setSelectedTask] = useState("flights");
   const [customTask, setCustomTask] = useState("");
   const [autoCreatePolicies, setAutoCreatePolicies] = useState(true);
-  const [showAdvanced, setShowAdvanced] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,7 +55,7 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
       ? customTask
       : TASKS.find((t) => t.id === selectedTask)?.task ?? "";
 
-  const canSubmit = vetoApiKey && task && !loading;
+  const canSubmit = vetoApiKey && vetoServerUrl && task && !loading;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,7 +96,7 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-sm font-medium">Veto API Key</label>
               <a
-                href="https://runveto.com"
+                href="https://veto.so"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs text-primary hover:underline"
@@ -110,6 +109,26 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
               value={vetoApiKey}
               onChange={(e) => setVetoApiKey(e.target.value)}
               placeholder="veto_sk_..."
+              required
+              className="w-full px-3 py-2.5 bg-card border border-border text-foreground text-sm font-mono placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
+            />
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <label htmlFor="veto-server-url" className="text-sm font-medium">
+                Veto Server URL
+              </label>
+              <span className="text-xs text-muted-foreground">
+                Veto Cloud: https://api.veto.so
+              </span>
+            </div>
+            <input
+              id="veto-server-url"
+              type="url"
+              value={vetoServerUrl}
+              onChange={(e) => setVetoServerUrl(e.target.value)}
+              placeholder="https://..."
               required
               className="w-full px-3 py-2.5 bg-card border border-border text-foreground text-sm font-mono placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
             />
@@ -189,31 +208,6 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
               Auto-create demo policies
             </span>
           </label>
-
-          <button
-            type="button"
-            onClick={() => setShowAdvanced(!showAdvanced)}
-            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <span className={`inline-block transition-transform ${showAdvanced ? "rotate-90" : ""}`}>
-              &#9654;
-            </span>
-            Advanced
-          </button>
-
-          {showAdvanced && (
-            <div>
-              <label className="block text-xs font-medium mb-1.5 text-muted-foreground">
-                Veto Server URL
-              </label>
-              <input
-                type="url"
-                value={vetoServerUrl}
-                onChange={(e) => setVetoServerUrl(e.target.value)}
-                className="w-full px-3 py-2 bg-card border border-border text-foreground text-sm font-mono placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
-              />
-            </div>
-          )}
 
           {error && (
             <div className="px-3 py-2.5 border border-red-500/30 bg-red-500/5 text-red-400 text-xs font-mono">
